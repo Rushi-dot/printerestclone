@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/feed.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-left">
+    <h2 class="logo">Printerest</h2>
+  </div>
+  <div class="navbar-right">
+    <a href="/profile" class="nav-button">Profile</a>
+    <a href="/feed" class="nav-button">Feed</a>
+    <a href="/logout" class="nav-button logout">Logout</a>
+  </div>
+</nav>
+
+  
+<div class="container">      
+<% posts.forEach(post => { %>
+ <div class="box">
+                <a href="/posts/<%= post._id %>" >
+                <img src="/images/uploads/<%= post.image %>" alt="image"></a>
+            <div class="caption"> <%= post.PostText  %> </div>
+  </div> 
+<% }) %>
+	
+	<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+	  <script src="app.js"></script>
+</body>
+				  
+</html>

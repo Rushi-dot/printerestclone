@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  </head>
+  <link rel="stylesheet" href="/stylesheets/profile.css">
+  <body>
+    <nav class="navbar">
+  <div class="navbar-left">
+    <h2 class="logo">Printerest</h2>
+  </div>
+  <div class="navbar-right">
+    <a href="/profile" class="nav-button">Profile</a>
+    <a href="/feed" class="nav-button">Feed</a>
+    <a href="/logout" class="nav-button logout">Logout</a>
+  </div>
+</nav>
+
+    <div class="user-card">
+    <!-- Card Cover/Avatar -->
+    <div class="card-cover" style="background-image: url('https://cdn.tailkit.com/media/placeholders/photo-JgOeRuGD_Y4-800x400.jpg');">
+      <div class="avatar-wrapper">
+        <div class="avatar">
+          <img src="/images/uploads/<%= user.profileimage %>" alt="User Avatar" class="avatar-img">
+                  <span id="uploadicon" class="pencil">
+        <i class="ri-pencil-fill icon"></i>
+        </span>
+        </div>
+      </div>
+    </div>
+    
+    <form id="profileimage" hidden action="/userprofile" method="post" enctype="multipart/form-data">
+      <input type="file" name="profilephoto">
+    </form>
+
+    <!-- Card Body -->
+    <div class="card-body">
+      <h3 class="card-name"> <%= user.username %> </h3>
+      <p class="card-info">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corporis praesentium omnis illo fugit? Eveniet magni repudiandae labore delectus quis inventore nisi, nam earum, a deleniti tempore aspernatur dolore consequatur velit!</p>
+      <a href="/logout" class="button">Logout</a>
+
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="text" name="filecaption" placeholder="some text">
+        <input type="file" name="file">
+        <input type="submit" value="upload">
+      </form>
+
+    </div>
+    </div>
+    <div class="container">
+      <div class="cards flex">
+       <% user.posts.forEach(function(post){ %>
+  <div class="card" style="width: 18rem; margin: 10px;">
+    <img src="/images/uploads/<%= post.image %>" class="card-img-top" alt="Post Image">
+    <div class="card-body">
+      <h5 class="card-title"><%= post.PostText %></h5>
+    </div>
+  </div>
+<% }) %>
+      </div>
+</div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous">
+    </script>
+    <script>
+          document.querySelector("#uploadicon").addEventListener("click",function(){
+      document.querySelector("#profileimage input").click();
+    })
+
+    document.querySelector("#profileimage input").addEventListener("change", function(){
+      document.querySelector("#profileimage").submit();
+    })
+
+    </script>
+  </body>
+</html>
